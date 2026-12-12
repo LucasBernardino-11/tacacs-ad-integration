@@ -1,0 +1,23 @@
+# /etc/sssd/sssd.conf (trecho)
+# O "realm join" já gera este arquivo. Normalmente só é preciso
+# acrescentar "enumerate = True" na seção do domínio.
+
+[sssd]
+domains = exemplo.local
+config_file_version = 2
+services = nss, pam
+
+[domain/exemplo.local]
+ad_domain = exemplo.local
+krb5_realm = EXEMPLO.LOCAL
+realmd_tags = manages-system joined-with-adcli
+cache_credentials = True
+id_provider = ad
+access_provider = ad
+default_shell = /bin/bash
+fallback_homedir = /home/%u@%d
+use_fully_qualified_names = True
+ldap_id_mapping = True
+
+# OBRIGATÓRIO para o script: faz o "getent passwd" listar os usuários do AD
+enumerate = True

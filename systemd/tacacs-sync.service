@@ -1,0 +1,9 @@
+[Unit]
+Description=Sincroniza usuarios do Active Directory no TACACS+
+After=network-online.target sssd.service
+Wants=network-online.target
+Requires=sssd.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/tacacs-ad-sync.sh

@@ -1,0 +1,11 @@
+#%PAM-1.0
+# /etc/pam.d/tac_plus
+# Usado pelo tac_plus quando o usuário tem "login = PAM".
+# 1º tenta conta local (pam_unix), depois o Active Directory (pam_sss).
+auth     sufficient  pam_unix.so
+auth     sufficient  pam_sss.so use_first_pass
+auth     required    pam_deny.so
+
+account  sufficient  pam_unix.so
+account  sufficient  pam_sss.so
+account  required    pam_deny.so

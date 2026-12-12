@@ -1,0 +1,7 @@
+# Nunca versionar configurações reais (contêm a chave do TACACS+)
+tacacs-ad-sync.conf
+tac_plus.conf
+grupos_fixos.conf
+*.bkp
+*.bak
+backup/

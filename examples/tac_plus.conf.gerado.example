@@ -1,0 +1,47 @@
+# ARQUIVO GERADO AUTOMATICAMENTE por tacacs-ad-sync.sh em 2026-01-01 10:00:00
+# Não edite à mão: altere /etc/tacacs+/grupos_fixos.conf ou /etc/tacacs+/tacacs-ad-sync.conf
+
+key = "TROQUE-POR-UMA-CHAVE-FORTE"
+accounting file = /var/log/tac_plus.acct
+
+group = tacacs-administrador {
+    default service = permit
+    service = exec {
+        priv-lvl = 15
+    }
+}
+
+group = tacacs-leitura {
+    default service = permit
+    service = exec {
+        priv-lvl = 7
+    }
+}
+
+group = DEFAULT {
+    default service = deny
+}
+
+group = netadmin {
+    default service = permit
+    service = exec {
+        priv-lvl = 15
+    }
+}
+
+# ---- Usuários do Active Directory (exemplo.local) ----
+
+user = "joao.silva@exemplo.local" {
+    member = tacacs-administrador
+    login = PAM
+}
+
+user = "maria.souza@exemplo.local" {
+    member = tacacs-leitura
+    login = PAM
+}
+
+user = "estagiario@exemplo.local" {
+    member = DEFAULT
+    login = PAM
+}

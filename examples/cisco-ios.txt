@@ -1,0 +1,21 @@
+! Exemplo de configuração em Cisco IOS / IOS-XE
+! Troque <IP_DO_SERVIDOR> e <CHAVE> pelos valores do seu ambiente.
+! Mantenha um usuário local para contingência ANTES de ativar o AAA.
+
+username contingencia privilege 15 secret <SENHA_LOCAL_FORTE>
+
+aaa new-model
+
+tacacs server TACACS-AD
+ address ipv4 <IP_DO_SERVIDOR>
+ key <CHAVE>
+
+aaa group server tacacs+ TACACS-AD-GRP
+ server name TACACS-AD
+
+aaa authentication login default group TACACS-AD-GRP local
+aaa authorization exec default group TACACS-AD-GRP local if-authenticated
+aaa accounting exec default start-stop group TACACS-AD-GRP
+aaa accounting commands 15 default start-stop group TACACS-AD-GRP
+
+! Login com o usuário no formato do SSSD, ex.: joao.silva@exemplo.local

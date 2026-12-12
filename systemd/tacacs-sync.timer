@@ -1,0 +1,10 @@
+[Unit]
+Description=Executa a sincronizacao AD -> TACACS+ a cada 10 minutos
+
+[Timer]
+OnBootSec=1min
+OnUnitActiveSec=10min
+Persistent=true
+
+[Install]
+WantedBy=timers.target

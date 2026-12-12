@@ -1,0 +1,31 @@
+# Configuração do tacacs-ad-sync.sh
+# Copie para /etc/tacacs+/tacacs-ad-sync.conf e ajuste.
+# Permissão recomendada: chmod 600 (contém a chave do TACACS+)
+
+# Domínio do Active Directory (o mesmo usado no realm join)
+AD_DOMAIN="exemplo.local"
+
+# Chave compartilhada entre o servidor TACACS+ e os equipamentos de rede
+TACACS_KEY="TROQUE-POR-UMA-CHAVE-FORTE"
+
+# Grupos do AD que dão acesso (nome sem o @dominio)
+ADMIN_GROUP="tacacs-administrador"
+READ_GROUP="tacacs-leitura"
+
+# Nível de privilégio de cada grupo
+ADMIN_PRIV=15
+READ_PRIV=7
+
+# "yes" = usuários fora dos grupos entram no grupo DEFAULT (acesso negado)
+# "no"  = esses usuários nem aparecem no tac_plus.conf
+INCLUDE_DEFAULT_USERS="yes"
+
+# Caminhos (os padrões abaixo servem para o tac_plus da Shrubbery em EL7/EL8)
+TAC_CONF="/etc/tac_plus.conf"
+TAC_DIR="/etc/tacacs+"
+FIXED_GROUPS_FILE="/etc/tacacs+/grupos_fixos.conf"
+ACCT_FILE="/var/log/tac_plus.acct"
+TAC_SERVICE="tac_plus"
+
+# Quantos backups do tac_plus.conf manter em /etc/tacacs+/backup
+BACKUP_KEEP=10
